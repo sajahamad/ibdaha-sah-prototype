@@ -1,176 +1,1204 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ابدأها صح – النموذج الجديد</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-/* VOICE: older student who has been through it – friendly, honest, encouraging
-   IDEA: a phone app that walks a Tawjihi student from "stream" to "short list"
-   PICTURE: the working app itself, centred, one column
-   COLOUR and TYPE: Ibdaha Sah orange #E4572E + navy #13213A on warm white; Tajawal
-   LAYOUT: one 480px column, sticky bottom action bar for one-handed use */
-:root{color-scheme:light dark;--bg:light-dark(#F6F5F2,#0E1522);--card:light-dark(#fff,#16203A);--ink:light-dark(#13213A,#EEF1F6);--mute:light-dark(#4B556A,#B5BDCC);--line:light-dark(#D9DCE3,#2C3754);--or:light-dark(#C9441F,#FF7A50);--orb:light-dark(#FCE9E2,#3A2219);--ok:light-dark(#1E6B45,#6FD3A0);--okb:light-dark(#E3F3EA,#14301F);--no:light-dark(#9E2A1E,#FF8A7A);--nob:light-dark(#FBE7E4,#3A1A16);--fs:17px}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-:root.hc{--ink:light-dark(#000,#fff);--mute:light-dark(#111,#eee);--line:light-dark(#000,#fff);--card:light-dark(#fff,#000);--bg:light-dark(#fff,#000);--or:light-dark(#8A2A0E,#FFB199)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
-button,input,select{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--or);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<style>
-.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
-.top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:5}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.2em;color:var(--ink);background:none;border:0;cursor:pointer;padding:4px}
-.logo b{color:var(--or)}
-.ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;display:grid;place-items:center;font-weight:700}
-.sample{font-size:13px;color:var(--mute);text-align:center;padding:6px 16px;background:var(--orb)}
-.net{display:none;padding:10px 16px;background:var(--nob);color:var(--no);font-size:15px;border-bottom:1px solid var(--line)}
-.net.on{display:block}
-.panel{display:none;padding:14px 16px;background:var(--card);border-bottom:1px solid var(--line)}
-.panel.on{display:block}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-main{flex:1;padding:18px 16px 110px}
-h1{font-size:clamp(26px,7vw,34px);line-height:1.15;margin:8px 0 10px;font-weight:800;text-wrap:balance}
-h2{font-size:22px;line-height:1.25;margin:4px 0 12px;font-weight:700}
-p{margin:0 0 12px}.m{color:var(--mute)}
-.btn{min-height:48px;border-radius:14px;border:0;background:var(--or);color:#fff;font-weight:700;padding:10px 18px;cursor:pointer;width:100%;font-size:1em}
-.btn.sec{background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
-.chips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 16px}
-.chip{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;padding:8px;display:flex;align-items:center;justify-content:center;gap:6px}
-.chip[aria-pressed=true]{border-color:var(--or);background:var(--orb);font-weight:700}
-.chip[aria-pressed=true]::before{content:"✓";color:var(--or)}
-label{font-weight:700;display:block;margin:6px 0}
-input[type=number],input[type=search]{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);padding:8px 14px;font-size:16px}
-.err{color:var(--no);font-size:15px;margin:6px 0 0;display:none}.err.on{display:block}
-.prog{height:10px;border-radius:6px;background:var(--line);overflow:hidden;margin:6px 0 14px}.prog i{display:block;height:100%;background:var(--or)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px}
-.card h3{margin:0 0 4px;font-size:1.1em}
-.tag{display:inline-flex;align-items:center;gap:4px;font-size:14px;font-weight:700;border-radius:999px;padding:2px 10px}
-.tag.ok{background:var(--okb);color:var(--ok)}.tag.no{background:var(--nob);color:var(--no)}
-.heart{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:20px;flex:none}
-.heart[aria-pressed=true]{border-color:var(--or);color:var(--or)}
-.link{background:none;border:0;color:var(--or);font-weight:700;cursor:pointer;padding:8px 0;text-decoration:underline;text-underline-offset:3px}
-.tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0 14px;padding-bottom:4px}
-.tab{flex:none;min-height:44px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
-.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700}
-ul.l{padding-inline-start:20px;margin:0 0 12px}
-table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:14px;overflow:hidden}
-th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
-th{font-weight:700;background:var(--orb)}
-.src{font-size:13px;color:var(--mute);display:block}
-.story{border-inline-start:4px solid var(--or);padding:8px 12px;background:var(--card);border-radius:0;margin:0 0 10px}
-.alert{border:2px solid var(--no);background:var(--nob);border-radius:16px;padding:14px;margin:0 0 14px}
-.alert b{color:var(--no)}
-.bar{position:fixed;bottom:0;inset-inline:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:6}
-.bar>div{max-width:448px;margin:0 auto;display:flex;gap:10px}
-.nav{display:flex;justify-content:space-around;max-width:480px;margin:0 auto}
-.nv{background:none;border:0;cursor:pointer;min-height:48px;padding:4px 10px;font-weight:500;color:var(--mute);display:flex;flex-direction:column;align-items:center;font-size:14px}
-.nv[aria-current=page]{color:var(--or);font-weight:700}
-.nv span{font-size:20px;line-height:1}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-</style>
-<div class="app">
-  <header class="top">
-    <button class="logo" onclick="go('home')" aria-label="ابدأها صح، الصفحة الرئيسية">
-      <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="4" width="24" height="22" rx="6" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M8 15l4 4 10-11" fill="none" stroke="#E4572E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>ابدأها <b>صح</b></span>
-    </button>
-    <button class="ic" id="a11yBtn" aria-expanded="false" aria-controls="a11y" aria-label="إعدادات القراءة وسهولة الاستخدام">Aa</button>
-  </header>
-  <div class="panel" id="a11y" role="region" aria-label="إعدادات سهولة الاستخدام">
-    <p style="font-weight:700;margin-bottom:8px">حجم الخط</p>
-    <div class="row" style="margin-bottom:12px">
-      <button class="chip" style="flex:1" onclick="fs(-1)" aria-label="تصغير الخط">أ−</button>
-      <button class="chip" style="flex:1" onclick="fs(1)" aria-label="تكبير الخط">أ+</button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ابدأها صح – النموذج الجديد</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f6f5f2, #0e1522);
+        --card: light-dark(#fff, #16203a);
+        --ink: light-dark(#13213a, #eef1f6);
+        --mute: light-dark(#4b556a, #b5bdcc);
+        --line: light-dark(#d9dce3, #2c3754);
+        --or: light-dark(#c9441f, #ff7a50);
+        --orb: light-dark(#fce9e2, #3a2219);
+        --ok: light-dark(#1e6b45, #6fd3a0);
+        --okb: light-dark(#e3f3ea, #14301f);
+        --no: light-dark(#9e2a1e, #ff8a7a);
+        --nob: light-dark(#fbe7e4, #3a1a16);
+        --fs: 17px;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      :root.hc {
+        --ink: light-dark(#000, #fff);
+        --mute: light-dark(#111, #eee);
+        --line: light-dark(#000, #fff);
+        --card: light-dark(#fff, #000);
+        --bg: light-dark(#fff, #000);
+        --or: light-dark(#8a2a0e, #ffb199);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          400 var(--fs)/1.6 Tajawal,
+          "Segoe UI",
+          Tahoma,
+          sans-serif;
+        overflow-x: clip;
+      }
+      button,
+      input,
+      select {
+        font: inherit;
+        color: inherit;
+      }
+      :focus-visible {
+        outline: 3px solid var(--or);
+        outline-offset: 2px;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <style>
+      .app {
+        max-width: 480px;
+        margin: 0 auto;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+      }
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--line);
+        background: var(--card);
+        position: sticky;
+        top: 0;
+        z-index: 5;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 800;
+        font-size: 1.2em;
+        color: var(--ink);
+        background: none;
+        border: 0;
+        cursor: pointer;
+        padding: 4px;
+      }
+      .logo b {
+        color: var(--or);
+      }
+      .ic {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+      .sample {
+        font-size: 13px;
+        color: var(--mute);
+        text-align: center;
+        padding: 6px 16px;
+        background: var(--orb);
+      }
+      .net {
+        display: none;
+        padding: 10px 16px;
+        background: var(--nob);
+        color: var(--no);
+        font-size: 15px;
+        border-bottom: 1px solid var(--line);
+      }
+      .net.on {
+        display: block;
+      }
+      .panel {
+        display: none;
+        padding: 14px 16px;
+        background: var(--card);
+        border-bottom: 1px solid var(--line);
+      }
+      .panel.on {
+        display: block;
+      }
+      .row {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      main {
+        flex: 1;
+        padding: 18px 16px 110px;
+      }
+      h1 {
+        font-size: clamp(26px, 7vw, 34px);
+        line-height: 1.15;
+        margin: 8px 0 10px;
+        font-weight: 800;
+        text-wrap: balance;
+      }
+      h2 {
+        font-size: 22px;
+        line-height: 1.25;
+        margin: 4px 0 12px;
+        font-weight: 700;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .m {
+        color: var(--mute);
+      }
+      .btn {
+        min-height: 48px;
+        border-radius: 14px;
+        border: 0;
+        background: var(--or);
+        color: #fff;
+        font-weight: 700;
+        padding: 10px 18px;
+        cursor: pointer;
+        width: 100%;
+        font-size: 1em;
+      }
+      .btn.sec {
+        background: var(--card);
+        color: var(--ink);
+        border: 1.5px solid var(--line);
+      }
+      .chips {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin: 8px 0 16px;
+      }
+      .chip {
+        min-height: 52px;
+        border-radius: 14px;
+        border: 1.5px solid var(--line);
+        background: var(--card);
+        cursor: pointer;
+        font-weight: 500;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      .chip[aria-pressed="true"] {
+        border-color: var(--or);
+        background: var(--orb);
+        font-weight: 700;
+      }
+      .chip[aria-pressed="true"]::before {
+        content: "✓";
+        color: var(--or);
+      }
+      label {
+        font-weight: 700;
+        display: block;
+        margin: 6px 0;
+      }
+      input[type="number"],
+      input[type="search"] {
+        width: 100%;
+        min-height: 50px;
+        border-radius: 14px;
+        border: 1.5px solid var(--line);
+        background: var(--card);
+        padding: 8px 14px;
+        font-size: 16px;
+      }
+      .err {
+        color: var(--no);
+        font-size: 15px;
+        margin: 6px 0 0;
+        display: none;
+      }
+      .err.on {
+        display: block;
+      }
+      .prog {
+        height: 10px;
+        border-radius: 6px;
+        background: var(--line);
+        overflow: hidden;
+        margin: 6px 0 14px;
+      }
+      .prog i {
+        display: block;
+        height: 100%;
+        background: var(--or);
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 14px;
+        margin: 0 0 12px;
+      }
+      .card h3 {
+        margin: 0 0 4px;
+        font-size: 1.1em;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 14px;
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 2px 10px;
+      }
+      .tag.ok {
+        background: var(--okb);
+        color: var(--ok);
+      }
+      .tag.no {
+        background: var(--nob);
+        color: var(--no);
+      }
+      .heart {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 1.5px solid var(--line);
+        background: var(--card);
+        cursor: pointer;
+        font-size: 20px;
+        flex: none;
+      }
+      .heart[aria-pressed="true"] {
+        border-color: var(--or);
+        color: var(--or);
+      }
+      .link {
+        background: none;
+        border: 0;
+        color: var(--or);
+        font-weight: 700;
+        cursor: pointer;
+        padding: 8px 0;
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .tabs {
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        margin: 10px 0 14px;
+        padding-bottom: 4px;
+      }
+      .tab {
+        flex: none;
+        min-height: 44px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        border: 1.5px solid var(--line);
+        background: var(--card);
+        cursor: pointer;
+        font-weight: 500;
+      }
+      .tab[aria-selected="true"] {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+        font-weight: 700;
+      }
+      ul.l {
+        padding-inline-start: 20px;
+        margin: 0 0 12px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+        background: var(--card);
+        border-radius: 14px;
+        overflow: hidden;
+      }
+      th,
+      td {
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--line);
+        text-align: start;
+        vertical-align: top;
+      }
+      th {
+        font-weight: 700;
+        background: var(--orb);
+      }
+      .src {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--ink);
+        display: block;
+        background: var(--orb);
+        padding: 8px 10px;
+        border-radius: 10px;
+      }
+      .story {
+        border-inline-start: 4px solid var(--or);
+        padding: 8px 12px;
+        background: var(--card);
+        border-radius: 0;
+        margin: 0 0 10px;
+      }
+      .alert {
+        border: 2px solid var(--no);
+        background: var(--nob);
+        border-radius: 16px;
+        padding: 14px;
+        margin: 0 0 14px;
+      }
+      .alert b {
+        color: var(--no);
+      }
+      .bar {
+        position: fixed;
+        bottom: 0;
+        inset-inline: 0;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+        background: var(--card);
+        border-top: 1px solid var(--line);
+        z-index: 6;
+      }
+      .bar > div {
+        max-width: 448px;
+        margin: 0 auto;
+        display: flex;
+        gap: 10px;
+      }
+      .nav {
+        display: flex;
+        justify-content: space-around;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+      .nv {
+        background: none;
+        border: 0;
+        cursor: pointer;
+        min-height: 48px;
+        padding: 4px 10px;
+        font-weight: 500;
+        color: var(--mute);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 14px;
+      }
+      .nv[aria-current="page"] {
+        color: var(--or);
+        font-weight: 700;
+      }
+      .nv span {
+        font-size: 20px;
+        line-height: 1;
+      }
+      .sr {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+      }
+    </style>
+    <div class="app">
+      <header class="top">
+        <button
+          class="logo"
+          onclick="go('home')"
+          aria-label="ابدأها صح، الصفحة الرئيسية"
+        >
+          <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+            <rect
+              x="2"
+              y="4"
+              width="24"
+              height="22"
+              rx="6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+            />
+            <path
+              d="M8 15l4 4 10-11"
+              fill="none"
+              stroke="#E4572E"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          <span>ابدأها <b>صح</b></span>
+        </button>
+        <button
+          class="ic"
+          id="a11yBtn"
+          aria-expanded="false"
+          aria-controls="a11y"
+          aria-label="إعدادات القراءة وسهولة الاستخدام"
+        >
+          Aa
+        </button>
+      </header>
+      <div
+        class="panel"
+        id="a11y"
+        role="region"
+        aria-label="إعدادات سهولة الاستخدام"
+      >
+        <p style="font-weight: 700; margin-bottom: 8px">حجم الخط</p>
+        <div class="row" style="margin-bottom: 12px">
+          <button
+            class="chip"
+            style="flex: 1"
+            onclick="fs(-1)"
+            aria-label="تصغير الخط"
+          >
+            أ−
+          </button>
+          <button
+            class="chip"
+            style="flex: 1"
+            onclick="fs(1)"
+            aria-label="تكبير الخط"
+          >
+            أ+
+          </button>
+        </div>
+        <div class="row">
+          <button
+            class="chip"
+            style="flex: 1"
+            id="hcBtn"
+            aria-pressed="false"
+            onclick="hc()"
+          >
+            تباين عالي
+          </button>
+          <button
+            class="chip"
+            style="flex: 1"
+            id="netBtn"
+            aria-pressed="false"
+            onclick="slow()"
+          >
+            جرّب: نت ضعيف
+          </button>
+        </div>
+      </div>
+      <div class="net" id="net" role="status">
+        النت ضعيف شوي. إجاباتك محفوظة، وكل الصفحات بتشتغل نص بدون صور أو فيديو.
+      </div>
+      <p class="sample">
+        نموذج تجريبي لمشروع جامعي: الأرقام والتجارب أمثلة للتوضيح، مش بيانات
+        رسمية.
+      </p>
+      <main id="main" tabindex="-1"></main>
+      <div class="bar" id="bar"></div>
     </div>
-    <div class="row">
-      <button class="chip" style="flex:1" id="hcBtn" aria-pressed="false" onclick="hc()">تباين عالي</button>
-      <button class="chip" style="flex:1" id="netBtn" aria-pressed="false" onclick="slow()">جرّب: نت ضعيف</button>
-    </div>
-  </div>
-  <div class="net" id="net" role="status">النت ضعيف شوي. إجاباتك محفوظة، وكل الصفحات بتشتغل نص بدون صور أو فيديو.</div>
-  <p class="sample">نموذج تجريبي لمشروع جامعي: الأرقام والتجارب أمثلة للتوضيح، مش بيانات رسمية.</p>
-  <main id="main" tabindex="-1"></main>
-  <div class="bar" id="bar"></div>
-</div>
-<script>
-{
-const S={stream:null,avg:null,avgRange:null,q:0,ans:[],saved:new Set(),major:null,tab:'study',slow:false,search:''};
-const STREAMS=['علمي','أدبي','صناعي','شرعي'];
-const RANGES=['أقل من 65%','65% – 75%','75% – 85%','أكتر من 85%'];
-const QS=[
- {t:'شو أكتر مادة بتحبها بالمدرسة؟',o:[['اللغات','lang'],['الأحياء والكيمياء','health'],['الرياضيات والحاسوب','tech'],['الفن والرسم','art']]},
- {t:'شو بتحب تعمل بوقت فراغك؟',o:[['أساعد الناس وأسمعلهم','people'],['أصمم أو أصور','art'],['أجرب تطبيقات وتقنية','tech'],['أقرأ وأكتب','lang']]},
- {t:'وين بتتخيل حالك بتشتغل؟',o:[['مستشفى أو مركز صحي','health'],['مؤسسة أو شركة','business'],['قدام كمبيوتر','tech'],['مع الناس بالميدان','people']]},
- {t:'شو الإشي اللي بتحس حالك شاطر فيه؟',o:[['الحفظ والفهم العلمي','health'],['الحكي والإقناع','business'],['حل المشكلات','tech'],['الإبداع والأفكار','art']]},
- {t:'شو أهم إشي بالتخصص إلك؟',o:[['فرص شغل بغزة','jobs'],['إنه أحبه','love'],['إنه يكون قصير','short'],['إنه أشتغل من البيت','tech']]}
-];
-const M=[
- {id:'nurse',n:'تمريض',st:['علمي','أدبي'],tg:['health','people','jobs'],y:4,why:'بتحب تساعد الناس والمجال الصحي',study:['تشريح ووظائف أعضاء','أساسيات التمريض','تمريض الأطفال','تدريب عملي بالمستشفيات'],jobs:['ممرض/ة بمستشفى','رعاية منزلية','مراكز صحية ومؤسسات دولية'],u:[['الأزهر','70%','20'],['الإسلامية','70%','20'],['الأقصى','65%','15']],sto:['أخدت دورة تمريض شهر قبل ما أسجل، وهون عرفت إني بدي هالتخصص.','الناس بتحكيلك إنه متعب، وهو متعب فعلاً، بس الشغل فيه كتير.']},
- {id:'pharm',n:'صيدلة',st:['علمي'],tg:['health','jobs'],y:5,why:'بتحب الكيمياء والمجال الطبي',study:['كيمياء عضوية','علم الأدوية','صيدلة سريرية'],jobs:['صيدلي/ة بصيدلية أو مستشفى','مندوب/ة شركة أدوية'],u:[['فلسطين','80%','30'],['الأزهر','80%','36']],sto:['كنت بدي طب وما زبط، الصيدلة أقرب إشي إله وحبيتها.']},
- {id:'it',n:'تكنولوجيا المعلومات',st:['علمي','أدبي','صناعي'],tg:['tech','jobs'],y:4,why:'بتحب الحاسوب وبدك شغل ممكن يكون عن بعد',study:['برمجة','قواعد بيانات','شبكات','تطوير مواقع'],jobs:['مطوّر/ة مواقع','دعم فني','عمل حر عن بعد'],u:[['الأزهر','65%','25'],['الإسلامية','65%','25'],['فلسطين','60%','22']],sto:['أنا من الأدبي وما كنت أعرف إنه بقدر أدخله.']},
- {id:'ai',n:'هندسة الذكاء الاصطناعي',st:['علمي','صناعي'],tg:['tech'],y:5,why:'بتحب الرياضيات والتقنية',study:['رياضيات هندسية','تعلم آلة','برمجة متقدمة'],jobs:['مهندس/ة ذكاء اصطناعي','تحليل بيانات'],u:[['فلسطين','80%','35'],['الأزهر','80%','38']],sto:['المواد صعبة أول سنة، بس الدورات أونلاين بتساعد كتير.'],alt:['it','media']},
- {id:'eng',n:'لغة إنجليزية وترجمة',st:['علمي','أدبي'],tg:['lang','love'],y:4,why:'بتحب اللغات والقراءة',study:['قواعد اللغة','الكتابة والمقال','نظريات الترجمة','أدب وثقافة'],jobs:['مترجم/ة بالمؤسسات والشركات','المجال الإعلامي','تعليم اللغة'],u:[['الأزهر','65%','18'],['الإسلامية','65%','18']],sto:['أول إشي لغتك لازم تكون قوية، والدكاترة بيحكوا إنجليزي بس.']},
- {id:'social',n:'خدمة اجتماعية',st:['علمي','أدبي'],tg:['people','love'],y:4,why:'بتحب تفهم الناس وتحل مشاكلهم',study:['علم النفس الاجتماعي','دراسة الحالة','تدريب ميداني'],jobs:['أخصائي/ة اجتماعي/ة','مؤسسات الدعم النفسي','المدارس'],u:[['الأقصى','60%','12'],['الإسلامية','65%','15']],sto:['تخصص بده مجهود، ولو حدا حكالي عنه قبل كان اخترت بهدوء أكتر.']},
- {id:'media',n:'وسائط متعددة وتصميم جرافيك',st:['علمي','أدبي','صناعي'],tg:['art','tech'],y:4,why:'بتحب التصميم والتصوير',study:['تصميم جرافيك','تصوير','مونتاج فيديو','تصميم واجهات'],jobs:['مصمم/ة','مصور/ة','صانع/ة محتوى'],u:[['الأقصى','60%','15'],['فلسطين','60%','18']],sto:['التصوير لسا إله شغل، بس لازم تتعلم الأدوات الجديدة كمان.']},
- {id:'biz',n:'إدارة أعمال',st:['علمي','أدبي'],tg:['business','jobs'],y:4,why:'بتحب الحكي والإقناع والتنظيم',study:['مبادئ الإدارة','تسويق','محاسبة'],jobs:['موظف/ة إداري/ة','تسويق إلكتروني','مشروع خاص'],u:[['الأزهر','65%','18'],['فلسطين','60%','16']],sto:['التخصص واسع، والتدريب العملي هو اللي بيفرق.']}
-];
-const $=s=>document.querySelector(s);
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let view='home';
-function go(v,o){view=v;Object.assign(S,o||{});render();const m=$('#main');m.focus({preventScroll:true});window.scrollTo(0,0)}
-window.go=go;
-function bar(h){$('#bar').innerHTML=h}
-function navBar(){bar('<nav class="nav" aria-label="التنقل"><button class="nv" '+(view=='home'?'aria-current="page"':'')+' onclick="go(\'home\')"><span aria-hidden="true">⌂</span>الرئيسية</button><button class="nv" '+(view=='list'?'aria-current="page"':'')+' onclick="go(\'list\')"><span aria-hidden="true">☰</span>كل التخصصات</button><button class="nv" '+(view=='saved'?'aria-current="page"':'')+' onclick="go(\'saved\')"><span aria-hidden="true">♡</span>تخصصاتي ('+S.saved.size+')</button></nav>')}
-const ok=m=>!S.stream||m.st.includes(S.stream);
-function badge(m){if(!S.stream)return '';return ok(m)?'<span class="tag ok"><span aria-hidden="true">✓</span> بيقبل فرعك</span>':'<span class="tag no"><span aria-hidden="true">✕</span> مش لفرعك</span>'}
-function heart(m){const on=S.saved.has(m.id);return '<button class="heart" aria-pressed="'+on+'" aria-label="'+(on?'شيل ':'احفظ ')+esc(m.n)+'" onclick="sv(\''+m.id+'\')">'+(on?'♥':'♡')+'</button>'}
-window.sv=id=>{S.saved.has(id)?S.saved.delete(id):S.saved.add(id);render()};
-function card(m,why){return '<article class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><h3>'+esc(m.n)+'</h3>'+badge(m)+'<p class="m" style="margin:6px 0 0;font-size:.92em"><span aria-hidden="true">🏛 </span>متوفر في: '+m.u.map(r=>r[0]).join('، ')+'</p>'+(why?'<p class="m" style="margin:6px 0 0">ليش بيناسبك: '+esc(m.why)+'</p>':'')+'</div>'+heart(m)+'</div><button class="link" onclick="openM(\''+m.id+'\')">شوف التفاصيل والجامعات ←</button></article>'}
-window.openM=id=>{const m=M.find(x=>x.id==id);if(!ok(m)){go('blocked',{major:id});return}go('major',{major:id,tab:'study'})};
-const V={
-home(){navBar();return '<h1>محتار شو تدرس؟<br>خلينا نلاقيها سوا.</h1><p class="m">٣ خطوات قصيرة: فرعك، كم سؤال عن اللي بتحبه، وبعدين قائمة تخصصات بتقدر تدخلها وبتناسبك.</p><button class="btn" onclick="go(\'stream\')">ساعدني أختار</button><div style="height:10px"></div><button class="btn sec" onclick="go(\'list\')">بعرف شو بدي، بدي أتصفح</button><div class="card" style="margin-top:18px"><h3>ليش ابدأها صح؟</h3><ul class="l"><li>بتعرف شو بيسمحلك فرعك ومعدلك</li><li>أرقام كل جامعة لحال، مع مصدرها</li><li>تجارب طلاب درسوا التخصص</li></ul></div>'},
-stream(){bar('<div><button class="btn sec" style="width:auto" onclick="go(\'home\')">رجوع</button><button class="btn" onclick="toQ()">التالي</button></div>');
- return '<p class="m">خطوة 1 من 3</p><h2>شو فرعك بالتوجيهي؟</h2><div class="chips" role="group" aria-label="الفرع">'+STREAMS.map(s=>'<button class="chip" aria-pressed="'+(S.stream==s)+'" onclick="S_set(\'stream\',\''+s+'\')">'+s+'</button>').join('')+'</div><p class="err" id="e1" role="alert">اختار فرعك أول عشان نوريك التخصصات الصح.</p><label for="avg">معدلك (إذا طلعت النتيجة)</label><input id="avg" type="number" inputmode="decimal" min="50" max="100" step="0.1" placeholder="مثلاً 82.5" value="'+(S.avg??'')+'" oninput="S.avg=this.value;S.avgRange=null;document.querySelectorAll(\'.rg\').forEach(b=>b.setAttribute(\'aria-pressed\',\'false\'))"><p class="err" id="e2" role="alert">المعدل لازم يكون بين 50 و100.</p><p style="margin:14px 0 6px;font-weight:700">ما طلعت النتيجة؟ مش مشكلة، اختار معدل تقريبي:</p><div class="chips" role="group" aria-label="معدل تقريبي">'+RANGES.map((r,i)=>'<button class="chip rg" aria-pressed="'+(S.avgRange===i)+'" onclick="S_set(\'avgRange\','+i+')">'+r+'</button>').join('')+'</div>'},
-q(){const q=QS[S.q];bar('<div><button class="btn sec" style="width:auto" onclick="back()">رجوع</button><button class="btn" onclick="nextQ()">'+(S.q<4?'التالي':'شوف تخصصاتي')+'</button></div>');
- return '<p class="m">خطوة 2 من 3 · سؤال '+(S.q+1)+' من 5</p><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="'+(S.q+1)+'" aria-label="التقدم"><i style="width:'+((S.q+1)*20)+'%"></i></div><h2>'+q.t+'</h2><div class="chips" role="group">'+q.o.map(o=>'<button class="chip" aria-pressed="'+(S.ans[S.q]==o[1])+'" onclick="pick(\''+o[1]+'\')">'+o[0]+'</button>').join('')+'</div><p class="err" id="e3" role="alert">اختار جواب واحد على الأقل، أو اضغط "التالي" مرتين لتتخطاه.</p>'},
-results(){navBar();const sc=m=>S.ans.filter(a=>m.tg.includes(a)).length;let l=M.filter(ok).map(m=>[m,sc(m)]).sort((a,b)=>b[1]-a[1]);const top=l.filter(x=>x[1]>0).slice(0,4);
- let h='<p class="m">خطوة 3 من 3 · فرعك: '+esc(S.stream)+(S.avgRange!=null?' · معدل متوقع: '+RANGES[S.avgRange]:S.avg?' · معدلك: '+esc(S.avg)+'%':'')+'</p><h2>هاي تخصصات بتناسبك</h2>';
- if(S.avgRange!=null)h+='<p class="m">لأنك اخترت معدل تقريبي، ارجع تأكد بعد ما تطلع النتيجة.</p>';
- h+=top.length?top.map(x=>card(x[0],1)).join(''):'<div class="card"><h3>ما لقينا تطابق قوي مع إجاباتك</h3><p class="m">ولا يهمك، هاي كل التخصصات اللي بيقبلها فرعك، تصفحها على راحتك.</p></div>'+l.map(x=>card(x[0])).join('');
- return h+'<div class="card"><label for="q">تخصص ببالك ومش بالقائمة؟</label><input id="q" type="search" placeholder="مثلاً هندسة الذكاء الاصطناعي" onkeydown="if(event.key==\'Enter\')findM(this.value)"><div style="height:8px"></div><button class="btn sec" onclick="findM(document.getElementById(\'q\').value)">ابحث</button><p class="err" id="e4" role="alert">ما لقينا هالتخصص بالنموذج. جرّب اسم تاني.</p></div><button class="btn sec" onclick="go(\'saved\')">احفظ قائمتي وارجعلها بعد النتيجة</button><div class="card" style="margin-top:14px"><p style="font-weight:700;margin-bottom:8px" id="cq">قديش حاسس إنه هالقائمة بتناسبك؟ (1 = أبداً، 5 = كتير)</p><div class="row" role="group" aria-labelledby="cq">'+[1,2,3,4,5].map(n=>'<button class="chip" style="flex:1;min-width:44px" aria-pressed="'+(S.conf==n)+'" onclick="S_set(\'conf\','+n+')">'+n+'</button>').join('')+'</div>'+(S.conf?'<p class="m" style="margin:8px 0 0" role="status">شكراً! سجلنا جوابك: '+S.conf+' من 5</p>':'')+'</div>'},
-blocked(){navBar();const m=M.find(x=>x.id==S.major);const alts=(m.alt?m.alt.map(id=>M.find(x=>x.id==id)):M.filter(x=>x.id!=m.id&&x.tg.some(t=>t!='jobs'&&m.tg.includes(t)))).filter(ok);
- return '<div class="alert" role="alert"><p><b><span aria-hidden="true">⚠ </span>'+esc(m.n)+' للفرع '+m.st.join(' و')+' بس.</b></p><p style="margin:0">بس ولا يهمك، في تخصصات قريبة منه بتقدر تدخلها بالفرع '+esc(S.stream)+':</p></div>'+alts.map(x=>card(x)).join('')+'<button class="link" onclick="go(\'major\',{tab:\'study\'})">بدي أشوف تفاصيل '+esc(m.n)+' للمعلومية ←</button>'},
-major(){navBar();const m=M.find(x=>x.id==S.major);const T=[['study','شو بتدرس'],['jobs','شغل بغزة'],['stories','تجارب طلاب'],['unis','الجامعات']];
- let c='';if(S.tab=='study')c='<p>مدة الدراسة: <b>'+m.y+' سنوات</b></p><ul class="l">'+m.study.map(s=>'<li>'+s+'</li>').join('')+'</ul>';
- if(S.tab=='jobs')c='<ul class="l">'+m.jobs.map(s=>'<li>'+s+'</li>').join('')+'</ul><p class="m">بالنسخة النهائية: آراء خريجين بغزة عن فرص الشغل الحقيقية.</p>';
- if(S.tab=='stories')c='<p class="src" style="margin-bottom:8px">أمثلة للنموذج، مستوحاة من مقابلات البحث، مش اقتباسات حقيقية.</p>'+m.sto.map(s=>'<blockquote class="story">'+s+'</blockquote>').join('');
- if(S.tab=='unis')c='<table><caption class="sr">مقارنة '+esc(m.n)+' بين الجامعات</caption><thead><tr><th scope="col">الجامعة</th><th scope="col">معدل القبول</th><th scope="col">رسوم الساعة</th></tr></thead><tbody>'+m.u.map(r=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+' دينار</td></tr>').join('')+'</tbody></table><span class="src" style="margin-top:8px">المصدر: موقع كل جامعة · آخر تحديث 2026 (أرقام تجريبية بالنموذج)</span><button class="link" onclick="this.nextElementSibling.classList.add(\'on\')">لقيت رقم غلط؟ بلّغنا</button><p class="err" role="status">شكراً! رح نراجع الرقم مع موقع الجامعة.</p>';
- return '<button class="link" onclick="go(S.ans.length?\'results\':\'list\')">→ رجوع للقائمة</button><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><h2 style="margin:0">'+esc(m.n)+'</h2>'+badge(m)+'</div>'+heart(m)+'</div><div class="tabs" role="tablist">'+T.map(t=>'<button class="tab" role="tab" aria-selected="'+(S.tab==t[0])+'" onclick="go(\'major\',{tab:\''+t[0]+'\'})">'+t[1]+'</button>').join('')+'</div><div role="tabpanel">'+c+'</div>'},
-list(){navBar();return '<h2>كل التخصصات</h2><p class="m">'+(S.stream?'معلّم عليها إذا بتقبل فرعك ('+esc(S.stream)+').':'اختار فرعك من "ساعدني أختار" عشان نعلّملك شو بيقبل فرعك.')+'</p>'+M.map(m=>card(m)).join('')},
-saved(){navBar();const l=M.filter(m=>S.saved.has(m.id));return '<h2>تخصصاتي ('+l.length+')</h2>'+(l.length?l.map(m=>card(m)).join('')+'<div class="card"><p style="margin:0"><span aria-hidden="true">🔔 </span>رح نذكّرك ترجع لقائمتك يوم النتيجة.</p></div>':'<div class="card"><h3>لسا ما حفظت ولا تخصص</h3><p class="m">اضغط ♡ جنب أي تخصص عشان يوصل هون.</p><button class="btn" onclick="go(\'stream\')">ساعدني أختار</button></div>')}
-};
-window.S_set=(k,v)=>{S[k]=v;if(k=='avgRange'){S.avg=null}render()};
-window.toQ=()=>{let bad=false;if(!S.stream){$('#e1').classList.add('on');bad=true}if(S.avg&&(+S.avg<50||+S.avg>100)){$('#e2').classList.add('on');bad=true}if(!bad)go('q',{q:0})};
-let skip=false;
-window.pick=v=>{S.ans[S.q]=v;skip=false;render()};
-window.nextQ=()=>{if(!S.ans[S.q]&&!skip){$('#e3').classList.add('on');skip=true;return}skip=false;S.q<4?go('q',{q:S.q+1}):go('results')};
-window.back=()=>{S.q>0?go('q',{q:S.q-1}):go('stream')};
-window.findM=v=>{v=(v||'').trim();const m=M.find(x=>v&&(x.n.includes(v)||v.includes(x.n.split(' ')[0])&&x.n.split(' ')[0].length>3));if(!m){$('#e4').classList.add('on');return}openM(m.id)};
-function render(){$('#main').innerHTML=V[view]()}
-let size=17;window.fs=d=>{size=Math.min(23,Math.max(15,size+d*2));document.documentElement.style.setProperty('--fs',size+'px')};
-window.hc=()=>{const on=document.documentElement.classList.toggle('hc');$('#hcBtn').setAttribute('aria-pressed',on)};
-window.slow=()=>{S.slow=!S.slow;$('#net').classList.toggle('on',S.slow);$('#netBtn').setAttribute('aria-pressed',S.slow)};
-const ab=$('#a11yBtn');ab.onclick=()=>{const on=$('#a11y').classList.toggle('on');ab.setAttribute('aria-expanded',on)};
-addEventListener('offline',()=>$('#net').classList.add('on'));addEventListener('online',()=>{if(!S.slow)$('#net').classList.remove('on')});
-render();
-}
-</script>
-</body>
+    <script>
+      {
+        const S = {
+          stream: null,
+          avg: null,
+          avgRange: null,
+          q: 0,
+          ans: [],
+          saved: new Set(),
+          major: null,
+          tab: "study",
+          slow: false,
+          search: "",
+        };
+        const STREAMS = ["علمي", "أدبي", "صناعي", "شرعي"];
+        const RANGES = ["أقل من 65%", "65% – 75%", "75% – 85%", "أكتر من 85%"];
+        const QS = [
+          {
+            t: "شو أكتر مادة بتحبها بالمدرسة؟",
+            o: [
+              ["اللغات", "lang"],
+              ["الأحياء والكيمياء", "health"],
+              ["الرياضيات والحاسوب", "tech"],
+              ["الفن والرسم", "art"],
+            ],
+          },
+          {
+            t: "شو بتحب تعمل بوقت فراغك؟",
+            o: [
+              ["أساعد الناس وأسمعلهم", "people"],
+              ["أصمم أو أصور", "art"],
+              ["أجرب تطبيقات وتقنية", "tech"],
+              ["أقرأ وأكتب", "lang"],
+            ],
+          },
+          {
+            t: "وين بتتخيل حالك بتشتغل؟",
+            o: [
+              ["مستشفى أو مركز صحي", "health"],
+              ["مؤسسة أو شركة", "business"],
+              ["قدام كمبيوتر", "tech"],
+              ["مع الناس بالميدان", "people"],
+            ],
+          },
+          {
+            t: "شو الإشي اللي بتحس حالك شاطر فيه؟",
+            o: [
+              ["الحفظ والفهم العلمي", "health"],
+              ["الحكي والإقناع", "business"],
+              ["حل المشكلات", "tech"],
+              ["الإبداع والأفكار", "art"],
+            ],
+          },
+          {
+            t: "شو أهم إشي بالتخصص إلك؟",
+            o: [
+              ["فرص شغل بغزة", "jobs"],
+              ["إنه أحبه", "love"],
+              ["إنه يكون قصير", "short"],
+              ["إنه أشتغل من البيت", "tech"],
+            ],
+          },
+        ];
+        const M = [
+          {
+            id: "nurse",
+            n: "تمريض",
+            st: ["علمي", "أدبي"],
+            tg: ["health", "people", "jobs"],
+            y: 4,
+            why: "بتحب تساعد الناس والمجال الصحي",
+            study: [
+              "تشريح ووظائف أعضاء",
+              "أساسيات التمريض",
+              "تمريض الأطفال",
+              "تدريب عملي بالمستشفيات",
+            ],
+            jobs: [
+              "ممرض/ة بمستشفى",
+              "رعاية منزلية",
+              "مراكز صحية ومؤسسات دولية",
+            ],
+            u: [
+              ["الأزهر", "70%", "20"],
+              ["الإسلامية", "70%", "20"],
+              ["الأقصى", "65%", "15"],
+            ],
+            sto: [
+              "أخدت دورة تمريض شهر قبل ما أسجل، وهون عرفت إني بدي هالتخصص.",
+              "الناس بتحكيلك إنه متعب، وهو متعب فعلاً، بس الشغل فيه كتير.",
+            ],
+          },
+          {
+            id: "pharm",
+            n: "صيدلة",
+            st: ["علمي"],
+            tg: ["health", "jobs"],
+            y: 5,
+            why: "بتحب الكيمياء والمجال الطبي",
+            study: ["كيمياء عضوية", "علم الأدوية", "صيدلة سريرية"],
+            jobs: ["صيدلي/ة بصيدلية أو مستشفى", "مندوب/ة شركة أدوية"],
+            u: [
+              ["فلسطين", "80%", "30"],
+              ["الأزهر", "80%", "36"],
+            ],
+            sto: ["كنت بدي طب وما زبط، الصيدلة أقرب إشي إله وحبيتها."],
+          },
+          {
+            id: "it",
+            n: "تكنولوجيا المعلومات",
+            st: ["علمي", "أدبي", "صناعي"],
+            tg: ["tech", "jobs"],
+            y: 4,
+            why: "بتحب الحاسوب وبدك شغل ممكن يكون عن بعد",
+            study: ["برمجة", "قواعد بيانات", "شبكات", "تطوير مواقع"],
+            jobs: ["مطوّر/ة مواقع", "دعم فني", "عمل حر عن بعد"],
+            u: [
+              ["الأزهر", "65%", "25"],
+              ["الإسلامية", "65%", "25"],
+              ["فلسطين", "60%", "22"],
+            ],
+            sto: ["أنا من الأدبي وما كنت أعرف إنه بقدر أدخله."],
+          },
+          {
+            id: "ai",
+            n: "هندسة الذكاء الاصطناعي",
+            st: ["علمي", "صناعي"],
+            tg: ["tech"],
+            y: 5,
+            why: "بتحب الرياضيات والتقنية",
+            study: ["رياضيات هندسية", "تعلم آلة", "برمجة متقدمة"],
+            jobs: ["مهندس/ة ذكاء اصطناعي", "تحليل بيانات"],
+            u: [
+              ["فلسطين", "80%", "35"],
+              ["الأزهر", "80%", "38"],
+            ],
+            sto: ["المواد صعبة أول سنة، بس الدورات أونلاين بتساعد كتير."],
+            alt: ["it", "media"],
+          },
+          {
+            id: "eng",
+            n: "لغة إنجليزية وترجمة",
+            st: ["علمي", "أدبي"],
+            tg: ["lang", "love"],
+            y: 4,
+            why: "بتحب اللغات والقراءة",
+            study: [
+              "قواعد اللغة",
+              "الكتابة والمقال",
+              "نظريات الترجمة",
+              "أدب وثقافة",
+            ],
+            jobs: [
+              "مترجم/ة بالمؤسسات والشركات",
+              "المجال الإعلامي",
+              "تعليم اللغة",
+            ],
+            u: [
+              ["الأزهر", "65%", "18"],
+              ["الإسلامية", "65%", "18"],
+            ],
+            sto: ["أول إشي لغتك لازم تكون قوية، والدكاترة بيحكوا إنجليزي بس."],
+          },
+          {
+            id: "social",
+            n: "خدمة اجتماعية",
+            st: ["علمي", "أدبي"],
+            tg: ["people", "love"],
+            y: 4,
+            why: "بتحب تفهم الناس وتحل مشاكلهم",
+            study: ["علم النفس الاجتماعي", "دراسة الحالة", "تدريب ميداني"],
+            jobs: ["أخصائي/ة اجتماعي/ة", "مؤسسات الدعم النفسي", "المدارس"],
+            u: [
+              ["الأقصى", "60%", "12"],
+              ["الإسلامية", "65%", "15"],
+            ],
+            sto: [
+              "تخصص بده مجهود، ولو حدا حكالي عنه قبل كان اخترت بهدوء أكتر.",
+            ],
+          },
+          {
+            id: "media",
+            n: "وسائط متعددة وتصميم جرافيك",
+            st: ["علمي", "أدبي", "صناعي"],
+            tg: ["art", "tech"],
+            y: 4,
+            why: "بتحب التصميم والتصوير",
+            study: ["تصميم جرافيك", "تصوير", "مونتاج فيديو", "تصميم واجهات"],
+            jobs: ["مصمم/ة", "مصور/ة", "صانع/ة محتوى"],
+            u: [
+              ["الأقصى", "60%", "15"],
+              ["فلسطين", "60%", "18"],
+            ],
+            sto: ["التصوير لسا إله شغل، بس لازم تتعلم الأدوات الجديدة كمان."],
+          },
+          {
+            id: "biz",
+            n: "إدارة أعمال",
+            st: ["علمي", "أدبي"],
+            tg: ["business", "jobs"],
+            y: 4,
+            why: "بتحب الحكي والإقناع والتنظيم",
+            study: ["مبادئ الإدارة", "تسويق", "محاسبة"],
+            jobs: ["موظف/ة إداري/ة", "تسويق إلكتروني", "مشروع خاص"],
+            u: [
+              ["الأزهر", "65%", "18"],
+              ["فلسطين", "60%", "16"],
+            ],
+            sto: ["التخصص واسع، والتدريب العملي هو اللي بيفرق."],
+          },
+        ];
+        const $ = (s) => document.querySelector(s);
+        const esc = (t) =>
+          String(t).replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+        let view = "home";
+        function go(v, o) {
+          view = v;
+          Object.assign(S, o || {});
+          render();
+          const m = $("#main");
+          m.focus({ preventScroll: true });
+          window.scrollTo(0, 0);
+        }
+        window.go = go;
+        function bar(h) {
+          $("#bar").innerHTML = h;
+        }
+        function navBar() {
+          bar(
+            '<nav class="nav" aria-label="التنقل"><button class="nv" ' +
+              (view == "home" ? 'aria-current="page"' : "") +
+              ' onclick="go(\'home\')"><span aria-hidden="true">⌂</span>الرئيسية</button><button class="nv" ' +
+              (view == "list" ? 'aria-current="page"' : "") +
+              ' onclick="go(\'list\')"><span aria-hidden="true">☰</span>كل التخصصات</button><button class="nv" ' +
+              (view == "saved" ? 'aria-current="page"' : "") +
+              ' onclick="go(\'saved\')"><span aria-hidden="true">♡</span>تخصصاتي (' +
+              S.saved.size +
+              ")</button></nav>",
+          );
+        }
+        const ok = (m) => !S.stream || m.st.includes(S.stream);
+        function badge(m) {
+          if (!S.stream) return "";
+          return ok(m)
+            ? '<span class="tag ok"><span aria-hidden="true">✓</span> بيقبل فرعك</span>'
+            : '<span class="tag no"><span aria-hidden="true">✕</span> مش لفرعك</span>';
+        }
+        function heart(m) {
+          const on = S.saved.has(m.id);
+          return (
+            '<button class="heart" aria-pressed="' +
+            on +
+            '" aria-label="' +
+            (on ? "شيل " : "احفظ ") +
+            esc(m.n) +
+            '" onclick="sv(\'' +
+            m.id +
+            "')\">" +
+            (on ? "♥" : "♡") +
+            "</button>"
+          );
+        }
+        window.sv = (id) => {
+          S.saved.has(id) ? S.saved.delete(id) : S.saved.add(id);
+          render();
+        };
+        function card(m, why) {
+          return (
+            '<article class="card"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><h3>' +
+            esc(m.n) +
+            "</h3>" +
+            badge(m) +
+            '<p class="m" style="margin:6px 0 0;font-size:.92em">الفروع المقبولة: ' +
+            m.st.join("، ") +
+            '</p><p class="m" style="margin:6px 0 0;font-size:.92em"><span aria-hidden="true">🏛 </span>متوفر في: ' +
+            m.u.map((r) => r[0]).join("، ") +
+            "</p>" +
+            (why
+              ? '<p class="m" style="margin:6px 0 0">ليش بيناسبك: ' +
+                esc(m.why) +
+                "</p>"
+              : "") +
+            "</div>" +
+            heart(m) +
+            '</div><button class="link" onclick="openM(\'' +
+            m.id +
+            "')\">شوف التفاصيل والجامعات ←</button></article>"
+          );
+        }
+        window.openM = (id) => {
+          const m = M.find((x) => x.id == id);
+          if (!ok(m)) {
+            go("blocked", { major: id });
+            return;
+          }
+          go("major", { major: id, tab: "study" });
+        };
+        const V = {
+          home() {
+            navBar();
+            return '<h1>محتار شو تدرس؟<br>خلينا نلاقيها سوا.</h1><p class="m">٣ خطوات قصيرة: فرعك، كم سؤال عن اللي بتحبه، وبعدين قائمة تخصصات بتقدر تدخلها وبتناسبك.</p><button class="btn" onclick="go(\'stream\')">ساعدني أختار</button><div style="height:10px"></div><button class="btn sec" onclick="go(\'list\')">بعرف شو بدي، بدي أتصفح</button><div class="card" style="margin-top:18px"><h3>ليش ابدأها صح؟</h3><ul class="l"><li>بتعرف شو بيسمحلك فرعك ومعدلك</li><li>أرقام كل جامعة لحال، مع مصدرها</li><li>تجارب طلاب درسوا التخصص</li></ul></div>';
+          },
+          stream() {
+            bar(
+              '<div><button class="btn sec" style="width:auto" onclick="go(\'home\')">رجوع</button><button class="btn" onclick="toQ()">التالي</button></div>',
+            );
+            return (
+              '<p class="m">خطوة 1 من 3</p><h2>شو فرعك بالتوجيهي؟</h2><div class="chips" role="group" aria-label="الفرع">' +
+              STREAMS.map(
+                (s) =>
+                  '<button class="chip" aria-pressed="' +
+                  (S.stream == s) +
+                  "\" onclick=\"S_set('stream','" +
+                  s +
+                  "')\">" +
+                  s +
+                  "</button>",
+              ).join("") +
+              '</div><p class="err" id="e1" role="alert">اختار فرعك أول عشان نوريك التخصصات الصح.</p><label for="avg">معدلك (إذا طلعت النتيجة)</label><input id="avg" type="number" inputmode="decimal" min="50" max="100" step="0.1" placeholder="مثلاً 82.5" value="' +
+              (S.avg ?? "") +
+              '" oninput="S.avg=this.value;S.avgRange=null;document.querySelectorAll(\'.rg\').forEach(b=>b.setAttribute(\'aria-pressed\',\'false\'))"><p class="err" id="e2" role="alert">المعدل لازم يكون بين 50 و100.</p><p style="margin:14px 0 6px;font-weight:700">ما طلعت النتيجة؟ مش مشكلة، اختار معدل تقريبي:</p><div class="chips" role="group" aria-label="معدل تقريبي">' +
+              RANGES.map(
+                (r, i) =>
+                  '<button class="chip rg" aria-pressed="' +
+                  (S.avgRange === i) +
+                  "\" onclick=\"S_set('avgRange'," +
+                  i +
+                  ')">' +
+                  r +
+                  "</button>",
+              ).join("") +
+              "</div>"
+            );
+          },
+          q() {
+            const q = QS[S.q];
+            bar(
+              '<div><button class="btn sec" style="width:auto" onclick="back()">رجوع</button><button class="btn" onclick="nextQ()">' +
+                (S.q < 4 ? "التالي" : "شوف تخصصاتي") +
+                "</button></div>",
+            );
+            return (
+              '<p class="m">خطوة 2 من 3 · سؤال ' +
+              (S.q + 1) +
+              ' من 5</p><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="5" aria-valuenow="' +
+              (S.q + 1) +
+              '" aria-label="التقدم"><i style="width:' +
+              (S.q + 1) * 20 +
+              '%"></i></div><h2>' +
+              q.t +
+              '</h2><div class="chips" role="group">' +
+              q.o
+                .map(
+                  (o) =>
+                    '<button class="chip" aria-pressed="' +
+                    (S.ans[S.q] == o[1]) +
+                    '" onclick="pick(\'' +
+                    o[1] +
+                    "')\">" +
+                    o[0] +
+                    "</button>",
+                )
+                .join("") +
+              '</div><p class="err" id="e3" role="alert">اختار جواب واحد على الأقل، أو اضغط "التالي" مرتين لتتخطاه.</p>'
+            );
+          },
+          results() {
+            navBar();
+            const sc = (m) => S.ans.filter((a) => m.tg.includes(a)).length;
+            let l = M.filter(ok)
+              .map((m) => [m, sc(m)])
+              .sort((a, b) => b[1] - a[1]);
+            const top = l.filter((x) => x[1] > 0).slice(0, 4);
+            let h =
+              '<p class="m">خطوة 3 من 3 · فرعك: ' +
+              esc(S.stream) +
+              (S.avgRange != null
+                ? " · معدل متوقع: " + RANGES[S.avgRange]
+                : S.avg
+                  ? " · معدلك: " + esc(S.avg) + "%"
+                  : "") +
+              "</p><h2>هاي تخصصات بتناسبك</h2>";
+            if (S.avgRange != null)
+              h +=
+                '<p class="m">لأنك اخترت معدل تقريبي، ارجع تأكد بعد ما تطلع النتيجة.</p>';
+            h += top.length
+              ? top.map((x) => card(x[0], 1)).join("")
+              : '<div class="card"><h3>ما لقينا تطابق قوي مع إجاباتك</h3><p class="m">ولا يهمك، هاي كل التخصصات اللي بيقبلها فرعك، تصفحها على راحتك.</p></div>' +
+                l.map((x) => card(x[0])).join("");
+            h += searchBox() + notsBlock();
+            return (
+              h +
+              '<button class="btn sec" onclick="go(\'saved\')">احفظ قائمتي وارجعلها بعد النتيجة</button><div class="card" style="margin-top:14px"><p style="font-weight:700;margin-bottom:8px" id="cq">قديش حاسس إنه هالقائمة بتناسبك؟ (1 = أبداً، 5 = كتير)</p><div class="row" role="group" aria-labelledby="cq">' +
+              [1, 2, 3, 4, 5]
+                .map(
+                  (n) =>
+                    '<button class="chip" style="flex:1;min-width:44px" aria-pressed="' +
+                    (S.conf == n) +
+                    "\" onclick=\"S_set('conf'," +
+                    n +
+                    ')">' +
+                    n +
+                    "</button>",
+                )
+                .join("") +
+              "</div>" +
+              (S.conf
+                ? '<p class="m" style="margin:8px 0 0" role="status">شكراً! سجلنا جوابك: ' +
+                  S.conf +
+                  " من 5</p>"
+                : "") +
+              "</div>"
+            );
+          },
+          blocked() {
+            navBar();
+            const m = M.find((x) => x.id == S.major);
+            const alts = (
+              m.alt
+                ? m.alt.map((id) => M.find((x) => x.id == id))
+                : M.filter(
+                    (x) =>
+                      x.id != m.id &&
+                      x.tg.some((t) => t != "jobs" && m.tg.includes(t)),
+                  )
+            ).filter(ok);
+            return (
+              '<div class="alert" role="alert"><p><b><span aria-hidden="true">⚠ </span>' +
+              esc(m.n) +
+              " للفرع " +
+              m.st.join(" و") +
+              ' بس.</b></p><p style="margin:0">بس ولا يهمك، في تخصصات قريبة منه بتقدر تدخلها بالفرع ' +
+              esc(S.stream) +
+              ":</p></div>" +
+              alts.map((x) => card(x)).join("") +
+              "<button class=\"link\" onclick=\"go('major',{tab:'study'})\">بدي أشوف تفاصيل " +
+              esc(m.n) +
+              " للمعلومية ←</button>"
+            );
+          },
+          major() {
+            navBar();
+            const m = M.find((x) => x.id == S.major);
+            const T = [
+              ["study", "شو بتدرس"],
+              ["jobs", "شغل بغزة"],
+              ["stories", "تجارب طلاب"],
+              ["unis", "الجامعات"],
+            ];
+            let c = "";
+            if (S.tab == "study")
+              c =
+                "<p>مدة الدراسة: <b>" +
+                m.y +
+                ' سنوات</b></p><ul class="l">' +
+                m.study.map((s) => "<li>" + s + "</li>").join("") +
+                "</ul>";
+            if (S.tab == "jobs")
+              c =
+                '<ul class="l">' +
+                m.jobs.map((s) => "<li>" + s + "</li>").join("") +
+                '</ul><p class="m">بالنسخة النهائية: آراء خريجين بغزة عن فرص الشغل الحقيقية.</p>';
+            if (S.tab == "stories")
+              c =
+                '<p class="src" style="margin-bottom:8px">أمثلة للنموذج، مستوحاة من مقابلات البحث، مش اقتباسات حقيقية.</p>' +
+                m.sto
+                  .map(
+                    (s) => '<blockquote class="story">' + s + "</blockquote>",
+                  )
+                  .join("");
+            if (S.tab == "unis")
+              c =
+                '<table><caption class="sr">مقارنة ' +
+                esc(m.n) +
+                ' بين الجامعات</caption><thead><tr><th scope="col">الجامعة</th><th scope="col">معدل القبول</th><th scope="col">رسوم الساعة</th></tr></thead><tbody>' +
+                m.u
+                  .map(
+                    (r) =>
+                      "<tr><td>" +
+                      r[0] +
+                      "</td><td>" +
+                      r[1] +
+                      "</td><td>" +
+                      r[2] +
+                      " دينار</td></tr>",
+                  )
+                  .join("") +
+                '</tbody></table><span class="src" style="margin-top:8px">المصدر: موقع كل جامعة · آخر تحديث 2026 (أرقام تجريبية بالنموذج)</span><button class="link" onclick="this.nextElementSibling.classList.add(\'on\')">لقيت رقم غلط؟ بلّغنا</button><p class="err" role="status">شكراً! رح نراجع الرقم مع موقع الجامعة.</p>';
+            return (
+              '<button class="link" onclick="go(S.ans.length?\'results\':\'list\')">→ رجوع للقائمة</button><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><div><h2 style="margin:0">' +
+              esc(m.n) +
+              "</h2>" +
+              badge(m) +
+              '<p class="m" style="margin:4px 0 0">الفروع المقبولة: ' +
+              m.st.join("، ") +
+              "</p></div>" +
+              heart(m) +
+              '</div><div class="tabs" role="tablist">' +
+              T.map(
+                (t) =>
+                  '<button class="tab" role="tab" aria-selected="' +
+                  (S.tab == t[0]) +
+                  "\" onclick=\"go('major',{tab:'" +
+                  t[0] +
+                  "'})\">" +
+                  t[1] +
+                  "</button>",
+              ).join("") +
+              '</div><div role="tabpanel">' +
+              c +
+              "</div>"
+            );
+          },
+          list() {
+            navBar();
+            return (
+              '<h2>كل التخصصات</h2><p class="m">' +
+              (S.stream
+                ? "معلّم عليها إذا بتقبل فرعك (" + esc(S.stream) + ")."
+                : 'اختار فرعك من "ساعدني أختار" عشان نعلّملك شو بيقبل فرعك.') +
+              "</p>" +
+              M.map((m) => card(m)).join("")
+            );
+          },
+          saved() {
+            navBar();
+            const l = M.filter((m) => S.saved.has(m.id));
+            return (
+              "<h2>تخصصاتي (" +
+              l.length +
+              ")</h2>" +
+              (l.length
+                ? l.map((m) => card(m)).join("") +
+                  '<div class="card"><p style="margin:0"><span aria-hidden="true">🔔 </span>رح نذكّرك ترجع لقائمتك يوم النتيجة.</p></div>'
+                : '<div class="card"><h3>لسا ما حفظت ولا تخصص</h3><p class="m">اضغط ♡ جنب أي تخصص عشان يوصل هون.</p><button class="btn" onclick="go(\'stream\')">ساعدني أختار</button></div>')
+            );
+          },
+        };
+        window.S_set = (k, v) => {
+          S[k] = v;
+          if (k == "avgRange") {
+            S.avg = null;
+          }
+          render();
+        };
+        window.toQ = () => {
+          let bad = false;
+          if (!S.stream) {
+            $("#e1").classList.add("on");
+            bad = true;
+          }
+          if (S.avg && (+S.avg < 50 || +S.avg > 100)) {
+            $("#e2").classList.add("on");
+            bad = true;
+          }
+          if (!bad) go("q", { q: 0 });
+        };
+        let skip = false;
+        window.pick = (v) => {
+          S.ans[S.q] = v;
+          skip = false;
+          render();
+        };
+        window.nextQ = () => {
+          if (!S.ans[S.q] && !skip) {
+            $("#e3").classList.add("on");
+            skip = true;
+            return;
+          }
+          skip = false;
+          S.q < 4 ? go("q", { q: S.q + 1 }) : go("results");
+        };
+        window.back = () => {
+          S.q > 0 ? go("q", { q: S.q - 1 }) : go("stream");
+        };
+
+        const norm = (t) =>
+          (t || "")
+            .replace(/[أإآ]/g, "ا")
+            .replace(/ة/g, "ه")
+            .replace(/ى/g, "ي")
+            .split(/\s+/)
+            .map((w) => w.replace(/^ال/, ""))
+            .filter(Boolean);
+        window.findM = (v) => {
+          const q = norm(v);
+          const m =
+            q.length &&
+            M.find((x) => {
+              const n = norm(x.n);
+              return q.every((w) =>
+                n.some((k) => k.includes(w) || w.includes(k)),
+              );
+            });
+          m ? openM(m.id) : go("nf", { nq: v });
+        };
+        function searchBox() {
+          return '<div class="card" style="padding:10px"><label class="sr" for="gq">ابحث عن تخصص</label><div class="row" style="flex-wrap:nowrap"><input id="gq" type="search" placeholder="دوّر على تخصص، مثلاً: الإدارة" onkeydown="if(event.key===\'Enter\')findM(this.value)"><button class="btn" style="width:auto" onclick="findM(document.getElementById(\'gq\').value)">ابحث</button></div></div>';
+        }
+        function notsBlock() {
+          const n = M.filter((m) => S.stream && !ok(m));
+          return n.length
+            ? '<details class="card"><summary style="cursor:pointer;font-weight:700;min-height:44px">تخصصات مش لفرعك (' +
+                n.length +
+                ")</summary>" +
+                n
+                  .map(
+                    (m) =>
+                      '<p style="margin:8px 0">' +
+                      esc(m.n) +
+                      ' <span class="tag no">للفرع ' +
+                      m.st.join(" و") +
+                      " بس</span></p>",
+                  )
+                  .join("") +
+                "</details>"
+            : "";
+        }
+        V.nf = () => {
+          navBar();
+          return (
+            "<h2>ما لقينا «" +
+            esc(S.nq) +
+            '»</h2><p class="m">جرّب اسم تاني، أو شوف تخصصات قريبة:</p>' +
+            M.filter(ok)
+              .slice(0, 3)
+              .map((m) => card(m))
+              .join("") +
+            '<button class="btn sec" onclick="this.nextElementSibling.classList.add(\'on\')">مش لاقي تخصصك؟ بلّغنا</button><p class="err" role="status">شكراً! سجلنا اسم التخصص.</p>'
+          );
+        };
+
+        function render() {
+          $("#main").innerHTML =
+            (view == "q" || view == "stream" ? "" : searchBox()) + V[view]();
+        }
+        let size = 17;
+        window.fs = (d) => {
+          size = Math.min(23, Math.max(15, size + d * 2));
+          document.documentElement.style.setProperty("--fs", size + "px");
+        };
+        window.hc = () => {
+          const on = document.documentElement.classList.toggle("hc");
+          $("#hcBtn").setAttribute("aria-pressed", on);
+        };
+        window.slow = () => {
+          S.slow = !S.slow;
+          $("#net").classList.toggle("on", S.slow);
+          $("#netBtn").setAttribute("aria-pressed", S.slow);
+        };
+        const ab = $("#a11yBtn");
+        ab.onclick = () => {
+          const on = $("#a11y").classList.toggle("on");
+          ab.setAttribute("aria-expanded", on);
+        };
+        addEventListener("offline", () => $("#net").classList.add("on"));
+        addEventListener("online", () => {
+          if (!S.slow) $("#net").classList.remove("on");
+        });
+        render();
+      }
+    </script>
+  </body>
 </html>
+
